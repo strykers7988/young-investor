@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consistency Check</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root { --bg:#e6edf4; --ink:#20374e; --muted:#415b73; --line:#c8d9e9; --ok:#2e7a56; --bad:#b23a32; }
+  body { background:var(--bg); color:var(--ink); font:17px/1.5 'EB Garamond', Garamond, serif; font-variant-numeric: lining-nums tabular-nums; margin:0; padding:24px 16px; }
+  h1, h2 { font-weight:500; } a { color:#365f85; }
+  main { max-width:820px; margin:0 auto; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  .ok { color:var(--ok); font-weight:600; } .bad { color:var(--bad); font-weight:600; }
+  p { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Consistency check: website vs notebook</h1>
+  <p>Runs the website's calculations with the prospectus defaults and compares them with the numbers printed
+     by the notebook (rounded as in the notebook). <a href="index.html">Back to the briefing</a> · <a href="monitor.html">Open the monitor</a></p>
+  <h2 id="summary">Running…</h2>
+  <table><thead><tr><th>Check</th><th>Notebook</th><th>Website</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<script src="data.js"></script>
+<script src="strategy.js"></script>
+<script>
+  const r = runStrategy(DATA, {});
+  const n = r.perf.net, b = r.perf.bench;
+  const fx = DATA.fx;
+  const checks = [
+    ['Number of monthly returns', 167, r.stats.nMonths, 0],
+    ['Strategy annualized return (%)', 9.62, n.annRtn, 2], ['Benchmark annualized return (%)', 12.85, b.annRtn, 2],
+    ['Strategy volatility (%)', 9.83, n.annVol, 2], ['Benchmark volatility (%)', 13.13, b.annVol, 2],
+    ['Strategy Sharpe ratio', 0.93, n.sharpe, 2], ['Benchmark Sharpe ratio', 0.94, b.sharpe, 2],
+    ['Strategy beta', 0.72, n.beta, 2], ['Benchmark beta', 1.00, b.beta, 2],
+    ['Strategy alpha (% per year)', 0.20, n.alpha, 2], ['Strategy information ratio', -0.73, n.infoRatio, 2],
+    ['Strategy max drawdown (%)', 15.31, n.maxDD, 2], ['Benchmark max drawdown (%)', 20.27, b.maxDD, 2],
+    ['Strategy: final value of 1 EUR', 3.55, n.finalValue, 2], ['Benchmark: final value of 1 EUR', 5.26, b.finalValue, 2],
+    ['Strategy (gross) annualized return (%)', 9.63, r.perf.gross.annRtn, 2],
+    ['Rebalancing dates', 56, r.stats.nRebalances, 0],
+    ['Turnover per year (%)', 10.56, r.stats.turnoverPerYear * 100, 2],
+    ['Cost of trading per year (%)', 0.011, r.stats.costPerYear * 100, 3],
+    ['EUR/USD January 2012', 1.3140, fx[0], 4], ['EUR/USD December 2025', 1.1747, fx[fx.length - 1], 4],
+    ['Average risk-free rate (% per year)', 0.47, mean(DATA.rf) * 1200, 2],
+    ['USD view: annualized return (%)', 8.99, runStrategy(DATA, { currency: 'USD' }).perf.net.annRtn, 2],
+    ['USD view: volatility (%)', 11.46, runStrategy(DATA, { currency: 'USD' }).perf.net.annVol, 2],
+    ['Monthly rebalancing: turnover per year (%)', 18.58, runStrategy(DATA, { rebalance: 'Monthly' }).stats.turnoverPerYear * 100, 2],
+    ['Annual rebalancing: annualized return (%)', 9.66, runStrategy(DATA, { rebalance: 'Annual' }).perf.net.annRtn, 2],
+    ['Never rebalanced: annualized return (%)', 10.43, runStrategy(DATA, { rebalance: 'Never' }).perf.net.annRtn, 2],
+  ];
+  let fails = 0;
+  const rows = checks.map(([name, exp, got, dec]) => {
+    const ok = Number(got.toFixed(dec)) === Number(exp.toFixed(dec));
+    if (!ok) fails++;
+    return `<tr><td>${name}</td><td>${exp.toFixed(dec)}</td><td>${got.toFixed(dec)}</td>` +
+           `<td class="${ok ? 'ok' : 'bad'}">${ok ? '✓ match' : '✗ differs'}</td></tr>`;
+  });
+  const alphaZero = Math.abs(b.alpha) < 1e-10, irNaN = Number.isNaN(b.infoRatio);
+  if (!alphaZero || !irNaN) fails++;
+  rows.push(`<tr><td>Benchmark alpha = 0 and IR undefined</td><td>0 / –</td><td>${b.alpha.toFixed(2)} / ${irNaN ? '–' : b.infoRatio}</td>` +
+            `<td class="${alphaZero && irNaN ? 'ok' : 'bad'}">${alphaZero && irNaN ? '✓ match' : '✗ differs'}</td></tr>`);
+  document.getElementById('rows').innerHTML = rows.join('');
+  const total = checks.length + 1;
+  const s = document.getElementById('summary');
+  s.textContent = fails === 0 ? `All ${total} checks pass ✓` : `${fails} of ${total} checks fail`;
+  s.className = fails === 0 ? 'ok' : 'bad';
+  window.TEST_RESULT = { total, fails };
+</script>
+</body>
+</html>

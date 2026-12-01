@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Young Investor Monitor</title>
+<meta name="description" content="2270 Financial Modeling, Nova SBE, group CI: an interactive backtest of a long-term EUR portfolio for young European investors, compared with 100% MSCI World.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="footer.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the assumptions</a>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Young Investor, back to the briefing">
+    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M4 25 L11 18 L16 21 L27 8" /><path d="M21 8 H27 V14" /><path d="M4 28 H28" />
+    </svg>
+    <b>Young Investor</b><span>Portfolio monitor</span>
+  </a>
+  <p class="top__case" id="case"></p>
+  <nav class="top__acts" aria-label="Page">
+    <span class="top__date">Data to 31 December 2025</span>
+    <a class="tbtn" href="index.html">Briefing</a>
+    <a class="tbtn" href="#method">Method</a>
+    <a class="tbtn" href="test.html">Check against notebook</a>
+    <button class="tbtn tbtn--primary" id="pdf" type="button">Download PDF</button>
+  </nav>
+</header>
+
+<main class="canvas">
+
+  <!-- the verdict -->
+  <section class="title" aria-labelledby="verdict">
+    <div class="title__text">
+      <h1 id="verdict">Loading the backtest…</h1>
+      <p id="verdict-sub" class="title__sub"></p>
+      <p class="title__who">2270 Financial Modeling · Nova SBE · Group CI — Vincenzo Bove, Matilde Cigliano,
+        Natan Karol Rubin, Giada Nascimbeni, Raphaël Reuter, Cosmina Serban</p>
+    </div>
+    <dl class="kpis" id="kpis"></dl>
+  </section>
+
+  <div class="workspace">
+
+    <!-- ============ Assumptions: always in view, every change shows at once ============ -->
+    <aside class="panel controls" id="controls" aria-labelledby="controls-title">
+      <div class="panel__head">
+        <div><h2 id="controls-title">Your assumptions</h2><p class="panel__sub" id="controls-sub">Prospectus portfolio</p></div>
+        <button class="link" id="reset" type="button">Reset</button>
+      </div>
+      <div class="controls__body">
+
+        <section class="ctl" aria-labelledby="c-alloc">
+          <h3 id="c-alloc">Allocation</h3>
+          <div class="seg seg--wrap" id="profiles" role="radiogroup" aria-label="Risk profile"></div>
+          <div class="alloc" id="alloc" aria-hidden="true"></div>
+          <div id="weights"></div>
+          <p id="weight-sum" class="sum" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="ctl" aria-labelledby="c-reb">
+          <h3 id="c-reb">Rebalancing</h3>
+          <div class="seg" id="rebalance" role="radiogroup" aria-label="Rebalancing frequency"></div>
+        </section>
+
+        <section class="ctl" aria-labelledby="c-cost">
+          <h3 id="c-cost">Cost per trade <output id="cost-out"></output></h3>
+          <input id="cost" type="range" min="0" max="100" step="1" aria-label="Cost per unit traded, in basis points">
+          <div class="ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 bps</span></div>
+        </section>
+
+        <section class="ctl" aria-labelledby="c-cur">
+          <h3 id="c-cur">Counted in</h3>
+          <div class="seg" id="currency" role="radiogroup" aria-label="Currency"></div>
+        </section>
+
+        <section class="ctl" aria-labelledby="c-per">
+          <h3 id="c-per">Period</h3>
+          <div class="seg seg--wrap" id="windows" role="group" aria-label="Quick periods"></div>
+          <div class="period">
+            <label><span>From</span><select id="from"></select></label>
+            <label><span>To</span><select id="to"></select></label>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- ============ Results ============ -->
+    <div class="results">
+      <section class="panel panel--chart result" aria-labelledby="cum-title">
+        <div class="panel__head">
+          <div><h2 id="cum-title">Growth of 1 EUR</h2>
+            <p class="panel__sub">Strategy net of costs against 100% MSCI World, both starting at 1</p></div>
+          <button class="link" id="replay" type="button">Replay</button>
+        </div>
+        <div class="panel__body">
+          <div id="chart-cum" class="chart chart--tall" role="img" aria-label="Line chart: cumulative value of the strategy and of the benchmark"></div>
+          <p class="source">Source: Yahoo Finance, ECB; own calculations.</p>
+        </div>
+      </section>
+
+      <div class="row">
+        <section class="panel result" aria-labelledby="dd-title">
+          <div class="panel__head">
+            <div><h2 id="dd-title">Drawdown</h2><p class="panel__sub">Fall from the previous peak, in %</p></div>
+          </div>
+          <div class="panel__body">
+            <div id="chart-dd" class="chart" role="img" aria-label="Line chart: drawdowns of the strategy and of the benchmark"></div>
+            <p class="source">Source: Yahoo Finance, ECB; own calculations.</p>
+          </div>
+        </section>
+
+        <section class="panel result" aria-labelledby="perf-title">
+          <div class="panel__head">
+            <div><h2 id="perf-title">Performance measures</h2><p class="panel__sub" id="perf-sub"></p></div>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap"><table id="perf"></table></div>
+            <p class="foot">Alpha and the information ratio measure performance relative to the benchmark, so for the
+              benchmark itself they are shown as “–”: alpha is zero by construction and the information ratio would divide
+              by a tracking error of zero. Beta is not annualized.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="row row--3">
+        <section class="panel result" aria-labelledby="freq-title">
+          <div class="panel__head">
+            <div><h2 id="freq-title">Rebalancing compared</h2><p class="panel__sub">Turnover a year · net return</p></div>
+          </div>
+          <div class="panel__body"><ul class="rank" id="freq"></ul></div>
+        </section>
+
+        <section class="panel result" aria-labelledby="costs-title">
+          <div class="panel__head">
+            <div><h2 id="costs-title">Cost of trading</h2><p class="panel__sub">Cost a year · net return</p></div>
+          </div>
+          <div class="panel__body"><ul class="rank" id="costs"></ul><p class="foot" id="costs-foot"></p></div>
+        </section>
+
+        <section class="panel result" aria-labelledby="fx-title">
+          <div class="panel__head">
+            <div><h2 id="fx-title">Currency</h2><p class="panel__sub">Counted in euros and in dollars</p></div>
+          </div>
+          <div class="panel__body"><ul class="rank" id="fx"></ul><p class="foot" id="fx-foot"></p></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Method ============ -->
+  <section class="panel method" id="method" aria-labelledby="method-title">
+    <div class="panel__head">
+      <div><h2 id="method-title">Method</h2><p class="panel__sub">Data, backtest and formulas, as in the group notebook</p></div>
+      <button class="link" id="method-toggle" type="button" aria-expanded="false" aria-controls="method-body">Show</button>
+    </div>
+    <div class="panel__body method__body" id="method-body" hidden>
+      <div class="method__col">
+        <h3>Data</h3>
+        <p>Daily split- and dividend-adjusted prices from Yahoo Finance (<code>yfinance</code>, <code>auto_adjust=True</code>),
+          January 2012 to December 2025; the last price of each month is kept. URTH, EEM and GLD are quoted in dollars and
+          converted with the EUR/USD rate of the same day (<code>EURUSD=X</code>, dollars per euro); EUNH.DE is already in euros.</p>
+        <p class="tex">$$P^{EUR}_t = \frac{P^{USD}_t}{EURUSD_t}$$</p>
+        <p>In the dollar view the euro bond fund is converted the other way, \(P^{USD} = P^{EUR}\times EURUSD\), and the
+          benchmark is URTH in dollars. Returns are simple monthly returns, \(R_t = P_t/P_{t-1}-1\). The risk-free rate is
+          the ECB deposit facility rate at the end of the previous month, divided by 12, so nothing is known in advance; the
+          same rate is used in the dollar view.</p>
+        <h3>Backtest</h3>
+        <p>Each month the portfolio earns the weighted average of the asset returns, and the weights drift:</p>
+        <p class="tex">$$R_{p,t} = \sum_i w_{i,t} R_{i,t} \qquad w^{end}_{i,t} = \frac{w_{i,t}(1+R_{i,t})}{1+R_{p,t}}$$</p>
+        <p>On a rebalancing date the weights go back to the targets:</p>
+        <p class="tex">$$TO_t = \sum_i \left| w^{target}_i - w^{end}_{i,t}\right| \qquad tc_t = TO_t\times c \qquad R^{net}_{p,t} = (1+R_{p,t})(1-tc_t)-1$$</p>
+        <p>The cost of the first purchase is ignored. The benchmark, 100% URTH held without trading, has no costs.</p>
+      </div>
+      <div class="method__col">
+        <h3>Performance measures</h3>
+        <p>From the course formula sheet, on monthly data.</p>
+        <p class="tex">$$\text{Return} = \overline{R}\times 12 \qquad \text{Volatility} = \sigma(R)\sqrt{12}$$</p>
+        <p class="tex">$$\text{Sharpe} = \frac{E(R-R_f)}{\sigma(R-R_f)}\sqrt{12} \qquad IR = \frac{E(R-R_b)}{\sigma(R-R_b)}\sqrt{12}$$</p>
+        <p class="tex">$$\beta = \frac{cov(R-R_f,\,R_b-R_f)}{var(R_b-R_f)} \qquad \alpha = \left[E(R-R_f)-\beta\,E(R_b-R_f)\right]\times 12$$</p>
+        <p class="tex">$$V_t = \prod_{s\le t}(1+R_s),\ V_0 = 1 \qquad DD_t = \frac{HWM_t - V_t}{HWM_t},\ HWM_t = \max_{s\le t}V_s$$</p>
+        <p>Beta is not annualized; the maximum drawdown is the largest \(DD_t\). Turnover per year is the total turnover
+          divided by the number of years; the cost of trading per year is the mean gross return minus the mean net return,
+          times 12.</p>
+        <h3>Where the numbers come from</h3>
+        <p>The data were downloaded once with the notebook's own code (<code>build_data.py</code>) and every figure is
+          computed in your browser by <code>strategy.js</code>, a line-by-line translation of the notebook's
+          <code>backtest</code>, <code>cumulative</code>, <code>drawdown</code> and <code>performance</code>.
+          With the prospectus assumptions the results equal the notebook's: <a href="test.html">see the check</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="footer">
+  <div class="site-foot__close">
+    <h2>Take the analysis with you</h2>
+    <button class="site-foot__btn" id="pdf-foot" type="button">Download PDF</button>
+  </div>
+  <div class="site-foot__cols">
+    <div><p class="site-foot__first">Young Investor</p><p>A long-term portfolio for European investors aged 20 to 30</p><p>Course project, Nova SBE, Lisbon</p></div>
+    <nav aria-label="Footer"><p class="site-foot__first">Pages</p><a href="index.html">Briefing</a><a href="monitor.html">Monitor</a><a href="#method">Method</a><a href="index.html#notes">Reading notes</a></nav>
+    <div><p class="site-foot__first">Group CI</p><p>Vincenzo Bove · Matilde Cigliano · Natan Karol Rubin · Giada Nascimbeni · Raphaël Reuter · Cosmina Serban</p><p>2270 Financial Modeling</p></div>
+    <div><p class="site-foot__first">Documents</p><a href="#" id="pdf-link">Analysis as PDF</a><a href="test.html">Check against the notebook</a></div>
+  </div>
+  <p class="site-foot__source">Source: Yahoo Finance, ECB; own calculations. Every figure is computed in your browser from these data. Type: EB Garamond, SIL Open Font License.</p>
+  <div class="site-foot__legal" aria-label="Important information">
+    <p><b>Not investment advice.</b> An educational project for the course 2270 Financial Modeling at Nova SBE. Nothing here is a recommendation to buy or sell any security or fund, and it does not consider any person’s circumstances, objectives or tax position.</p>
+    <p><b>Simulated results.</b> All figures come from a backtest: they show how a fixed set of rules would have behaved on past prices, not the results of real trading. Past performance is not a reliable indicator of future results; the value of investments can go down as well as up.</p>
+    <p><b>Simplified costs.</b> Transaction costs are modelled as a share of the amount traded; taxes, bid-ask spreads and the cost of the first purchase are not included. Fund fees are reflected only as far as they are in the funds’ adjusted prices.</p>
+    <p><b>Currency risk.</b> Three of the four funds are priced in US dollars; for a euro investor their value also moves with the EUR/USD exchange rate.</p>
+    <p><b>Data.</b> Prices from Yahoo Finance and the risk-free rate from the ECB Data Portal, downloaded once and not updated after 31 December 2025. Third-party data may contain errors.</p>
+  </div>
+</footer>
+
+<!-- the analysis as an A4 memo, filled by script and printed or saved as PDF -->
+<div class="print-root" id="print-root" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.getElementById('method-body'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]})"></script>
+<script src="data.js"></script>
+<script src="strategy.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

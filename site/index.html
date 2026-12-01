@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Young Investor</title>
+<meta name="description" content="2270 Financial Modeling, Nova SBE, group CI: a long-term euro portfolio for European investors aged 20 to 30, backtested from 2012 to 2025 against 100% MSCI World.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="briefing.css">
+<link rel="stylesheet" href="footer.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.YI_READY)document.documentElement.classList.add('reveal-all')},2500)</script>
+</head>
+<body>
+
+<header class="bar" id="bar" aria-label="Site">
+  <a class="bar__mark" href="#top">Young Investor</a>
+  <nav class="bar__links" aria-label="Sections">
+    <a href="monitor.html">Monitor</a>
+    <a href="#strategy">Strategy</a>
+    <a href="#profiles">Profiles</a>
+    <a href="#assets">Assets</a>
+    <a href="#method">Method</a>
+    <a href="#notes">Notes</a>
+  </nav>
+  <a class="button button--accent bar__action" href="monitor.html">Open the monitor</a>
+</header>
+
+<main>
+
+<!-- Hero: the board -->
+<section class="hero" id="top">
+  <div class="board">
+    <a class="tile tile--mark" href="#top" aria-label="Young Investor, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25 L11 18 L16 21 L27 8" /><path d="M21 8 H27 V14" /><path d="M4 28 H28" /></svg>
+    </a>
+    <nav class="tile tile--links" aria-label="Sections">
+      <a href="monitor.html">Monitor</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#profiles">Profiles</a>
+      <a href="#assets">Assets</a>
+      <a href="#method">Method</a>
+      <a href="#notes">Notes</a>
+    </nav>
+    <a class="tile tile--action" href="monitor.html">Open the monitor</a>
+
+    <div class="tile tile--name">
+      <p class="tile__kicker">2270 Financial Modeling · Nova SBE · Group CI</p>
+      <h1 class="hero__name">Young<br>Investor</h1>
+    </div>
+
+    <figure class="tile tile--growth" aria-labelledby="growth-cap">
+      <div class="growth" id="hero-growth"></div>
+      <figcaption id="growth-cap"><b>1 EUR, February 2012 to December 2025.</b> The portfolio net of costs (solid) and 100% MSCI World (dashed).</figcaption>
+    </figure>
+
+    <figure class="tile tile--alloc" aria-labelledby="alloc-cap">
+      <div class="blocks" id="hero-alloc"></div>
+      <figcaption id="alloc-cap" class="sr">The prospectus allocation: 60% world equities, 15% emerging markets, 15% euro government bonds, 10% gold.</figcaption>
+    </figure>
+
+    <div class="tile tile--split">
+      <div class="tile tile--dark">
+        <p>A long-term portfolio for European investors aged 20 to 30, in euros.</p>
+      </div>
+      <a class="tile tile--soft" href="monitor.html">
+        <p>Change the assumptions. Watch fourteen years replay.</p>
+        <span class="tile__go" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Strategy: the three choices, against every month of the backtest -->
+<section class="intro t-paper curtain" id="strategy" data-nav="strategy">
+  <div class="intro__text">
+    <h2 class="intro__head reveal">Four funds, one rule</h2>
+    <p class="intro__lead reveal">Young Investor holds four exchange-traded funds in fixed proportions, brings them back to
+      target every quarter and counts everything in euros. Nothing is timed, nothing is picked.</p>
+    <h3 class="intro__sub reveal">Three choices we made</h3>
+    <dl class="choices">
+      <div class="reveal"><dt>Own the world’s companies.</dt><dd>60% in developed-market shares and 15% in emerging
+        markets: growth, for an investor with forty years ahead and a salary still to come.</dd></div>
+      <div class="reveal"><dt>Keep a cushion.</dt><dd>15% in euro government bonds and 10% in gold, which tend to hold
+        their value when shares fall and make the falls easier to sit through.</dd></div>
+      <div class="reveal"><dt>Keep it cheap, and in euros.</dt><dd>Four funds, four trades a year at a cost of 0.1% of the
+        amount traded, and results in the currency our client earns and spends.</dd></div>
+    </dl>
+  </div>
+  <figure class="intro__tall reveal" aria-labelledby="months-cap">
+    <div class="months" id="months" role="img" aria-label="Monthly net returns of the strategy, one square per month, February 2012 to December 2025"></div>
+    <div class="months__key" aria-hidden="true"><span>−6%</span><i></i><span>0</span><i class="pos"></i><span>+6%</span></div>
+    <figcaption id="months-cap"><b>Every month of the backtest.</b> <span id="months-sum"></span> Point at a square to read it.</figcaption>
+    <p class="months__read" id="months-read" aria-live="polite"></p>
+  </figure>
+</section>
+
+<!-- Profiles: the one live thing on this page -->
+<section class="profiles t-field" id="profiles" data-nav="profiles" data-tone="field">
+  <div class="profiles__head">
+    <h2 class="reveal">How much risk can you carry?</h2>
+    <p class="reveal">The prospectus portfolio sits in the middle of five profiles. Pick one and see what fourteen years
+      of real prices would have done to 1 EUR, net of trading costs.</p>
+  </div>
+  <div class="console">
+    <div class="console__pick">
+      <div class="picks" id="picks" role="radiogroup" aria-label="Risk profile"></div>
+      <div class="pmix" id="pmix" aria-hidden="true"></div>
+      <ul class="pmix__key" id="pmix-key"></ul>
+    </div>
+    <div class="console__read">
+      <div class="pread__top">
+        <p class="pread__label">1 EUR in February 2012 became</p>
+        <p class="pread__big"><span id="p-fv">3.55</span> <small>EUR</small></p>
+        <p class="pread__bench" id="p-bench"></p>
+      </div>
+      <div class="pline" id="p-line"></div>
+      <dl class="pstats">
+        <div><dt>Return a year</dt><dd id="p-ret"></dd></div>
+        <div><dt>Volatility</dt><dd id="p-vol"></dd></div>
+        <div><dt>Worst fall</dt><dd id="p-dd"></dd></div>
+        <div><dt>Sharpe ratio</dt><dd id="p-sh"></dd></div>
+      </dl>
+      <a class="button button--accent" id="p-go" href="monitor.html">Open this profile in the monitor</a>
+    </div>
+  </div>
+</section>
+
+<!-- Assets: four funds, each with its own fourteen years -->
+<section class="assets t-paper" id="assets" data-nav="assets">
+  <div class="assets__head">
+    <h2 class="reveal">Four funds, fourteen years</h2>
+    <p class="reveal">Each picture is the value in euros of 1 EUR put into the fund at the end of January 2012, from its
+      adjusted prices: dividends reinvested, dollar funds converted at each month’s EUR/USD.</p>
+  </div>
+  <div class="mosaic" id="mosaic"></div>
+</section>
+
+<!-- Method: call and response with the real first months -->
+<section class="method t-paper curtain" id="method" data-nav="method">
+  <aside class="method__note">
+    <p class="reveal">The backtest is the group notebook, translated line by line. This page and the monitor recompute it
+      in your browser from the same downloaded prices.</p>
+    <a class="check reveal" href="test.html">
+      <span class="check__n" id="check-n">28 of 28</span>
+      <span>figures match the notebook at the prospectus assumptions. See the check →</span>
+    </a>
+  </aside>
+  <div class="method__column">
+    <h2 class="reveal">How the backtest works</h2>
+    <p class="method__example reveal">Follow the first two months, February and March 2012, then jump to the end.</p>
+
+    <div class="exchange reveal">
+      <p class="exchange__say">First, the returns.</p>
+      <div class="call">Take each fund’s price at the end of the month. The three dollar funds are divided by the EUR/USD
+        rate of the same day, so every return is the one a euro investor lived.</div>
+      <div class="response" id="resp-returns"></div>
+    </div>
+
+    <div class="exchange reveal">
+      <p class="exchange__say">Then, the drift and the trade.</p>
+      <div class="call">Between rebalancing dates nobody trades, so the weights drift with prices. At the end of each
+        quarter they are put back to target, and the trade costs 0.1% of the amount moved.</div>
+      <div class="response" id="resp-drift"></div>
+    </div>
+
+    <div class="exchange reveal">
+      <p class="exchange__say">Finally, the measures.</p>
+      <div class="call">After 167 months, the course formula sheet turns the monthly returns into return, risk and
+        risk-adjusted measures, for the portfolio and for 100% MSCI World.</div>
+      <div class="response response--wide" id="resp-measures"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Results: the honest summary -->
+<section class="results t-tone curtain" id="results">
+  <div class="results__head">
+    <h2 class="reveal">Smoother, not higher</h2>
+    <p class="reveal" id="results-lead"></p>
+  </div>
+  <dl class="figures" id="figures"></dl>
+  <div class="results__go reveal">
+    <a class="button button--dark" href="monitor.html">Test it in the monitor</a>
+    <a class="button button--ghost" href="monitor.html#method">Read the formulas</a>
+  </div>
+</section>
+
+<section class="notes t-paper curtain" id="notes" data-nav="notes">
+  <h2 class="reveal">Reading notes</h2>
+  <div class="notes__text">
+    <p><b>Why does it earn less than the benchmark?</b> From 2012 to 2025 MSCI World, led by large American companies,
+      had one of its best runs on record, while euro bonds lost value when rates rose in 2022 and emerging markets lagged.
+      The portfolio gave up about three points of return a year for a quarter less volatility and a smaller worst fall;
+      its Sharpe ratio is almost the same.</p>
+    <p><b>Why count in euros?</b> Our client lives and spends in euros. Counted in dollars, the same portfolio looks
+      different, because the euro fell from 1.31 to 1.17 dollars over the period. The monitor shows both.</p>
+    <p><b>Why rebalance every quarter?</b> It keeps the risk close to the plan without trading too often. Monthly
+      rebalancing almost doubles the turnover for the same return; never rebalancing lets the equity share grow and
+      the risk with it. The monitor compares all four choices.</p>
+    <p><b>What is turnover?</b> The share of the portfolio bought and sold to return to the target weights: the sum of
+      the gaps between target and drifted weights. At the prospectus assumptions it is about 10.6% a year.</p>
+    <p><b>Why are alpha and the information ratio “–” for the benchmark?</b> Both are measured against the benchmark. For
+      the benchmark itself alpha is zero by construction and the information ratio would divide by a tracking error of
+      zero.</p>
+    <p><b>What is the risk-free rate?</b> The ECB deposit facility rate at the end of the previous month, divided by 12. It
+      is used in the Sharpe ratio, beta and alpha; it averaged 0.47% a year over the sample.</p>
+    <p><b>Where do the data come from?</b> Adjusted daily prices from Yahoo Finance for URTH, EEM, EUNH.DE, GLD and
+      EUR/USD, kept at each month end, and the deposit facility rate from the ECB Data Portal. They were downloaded once
+      with the notebook’s own code and stop on 31 December 2025.</p>
+    <p><b>Is this a forecast?</b> No. It shows what a fixed set of rules would have done on past prices. A different
+      fourteen years would give different numbers, which is why the monitor lets you change the period.</p>
+    <p><b>Does anything leave my browser?</b> No. Every figure is computed on your device; nothing you choose is stored
+      or sent.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot" id="footer" data-tone="field">
+  <div class="site-foot__close">
+    <h2>Test the portfolio yourself</h2>
+    <a class="button button--accent" href="monitor.html">Open the monitor</a>
+  </div>
+  <div class="site-foot__cols">
+    <div><p class="site-foot__first">Young Investor</p><p>A long-term portfolio for European investors aged 20 to 30</p><p>Course project, Nova SBE, Lisbon</p></div>
+    <nav aria-label="Footer"><p class="site-foot__first">Pages</p><a href="index.html">Briefing</a><a href="monitor.html">Monitor</a><a href="#method">Method</a><a href="#notes">Reading notes</a></nav>
+    <div><p class="site-foot__first">Group CI</p><p>Vincenzo Bove · Matilde Cigliano · Natan Karol Rubin · Giada Nascimbeni · Raphaël Reuter · Cosmina Serban</p><p>2270 Financial Modeling</p></div>
+    <div><p class="site-foot__first">Documents</p><a href="monitor.html">Analysis as PDF, from the monitor</a><a href="test.html">Check against the notebook</a></div>
+  </div>
+  <p class="site-foot__source">Source: Yahoo Finance, ECB; own calculations. Every chart on this site is drawn from these data. Type: EB Garamond, SIL Open Font License.</p>
+  <div class="site-foot__legal" aria-label="Important information">
+    <p><b>Not investment advice.</b> An educational project for the course 2270 Financial Modeling at Nova SBE. Nothing here is a recommendation to buy or sell any security or fund, and it does not consider any person’s circumstances, objectives or tax position.</p>
+    <p><b>Simulated results.</b> All figures come from a backtest: they show how a fixed set of rules would have behaved on past prices, not the results of real trading. Past performance is not a reliable indicator of future results; the value of investments can go down as well as up.</p>
+    <p><b>Simplified costs.</b> Transaction costs are modelled as a share of the amount traded; taxes, bid-ask spreads and the cost of the first purchase are not included. Fund fees are reflected only as far as they are in the funds’ adjusted prices.</p>
+    <p><b>Currency risk.</b> Three of the four funds are priced in US dollars; for a euro investor their value also moves with the EUR/USD exchange rate.</p>
+    <p><b>Data.</b> Prices from Yahoo Finance and the risk-free rate from the ECB Data Portal, downloaded once and not updated after 31 December 2025. Third-party data may contain errors.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="strategy.js"></script>
+<script src="briefing.js"></script>
+</body>
+</html>

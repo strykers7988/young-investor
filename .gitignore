@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# no data files in the repository: the app downloads them when it starts
+data.js
+*.csv
+*.xlsx
+*.parquet
+.streamlit/secrets.toml
+.claude/
