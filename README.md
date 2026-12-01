@@ -7,8 +7,9 @@ An interactive version of the group's investment strategy: a long-term portfolio
 investors aged 20 to 30, backtested from February 2012 to December 2025 against 100% MSCI World.
 You can change the main assumptions and see at once how the performance compares with the benchmark.
 
-**App:** _link to be added after deployment_
-**Notebook:** `2270_FM_Group_CI_Notebook.ipynb` (submitted separately)
+- **App:** https://young-investor.streamlit.app
+- **Repository:** https://github.com/strykers7988/young-investor
+- **Notebook:** `2270_FM_Group_CI_Notebook.ipynb` (submitted separately)
 
 ## What the app shows
 
