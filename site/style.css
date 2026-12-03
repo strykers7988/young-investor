@@ -239,7 +239,10 @@ td.strong { font-weight: 500; }
 .method__body { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 16px 18px 18px; }
 .method h3 { font-size: 21px; margin: 6px 0 6px; }
 .method p { margin-bottom: 10px; max-width: 72ch; line-height: 1.5; }
-.method .tex { overflow-x: auto; max-width: none; }
+.method__col { min-width: 0; }
+.method .tex { overflow-x: auto; overflow-y: hidden; max-width: none; margin-bottom: 4px; }
+.method .katex-display { margin: 0.5em 0; padding: 2px 0; overflow-x: auto; overflow-y: hidden; }
+.method .katex-display > .katex { font-size: 1.12em; }
 .method a { color: var(--accent); }
 
 .footer { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 18px 4px 28px; color: var(--ink-soft); font-size: 15.5px; }

@@ -170,18 +170,26 @@
           same rate is used in the dollar view.</p>
         <h3>Backtest</h3>
         <p>Each month the portfolio earns the weighted average of the asset returns, and the weights drift:</p>
-        <p class="tex">$$R_{p,t} = \sum_i w_{i,t} R_{i,t} \qquad w^{end}_{i,t} = \frac{w_{i,t}(1+R_{i,t})}{1+R_{p,t}}$$</p>
+        <p class="tex">$$R_{p,t} = \sum_i w_{i,t} R_{i,t}$$</p>
+        <p class="tex">$$w^{end}_{i,t} = \frac{w_{i,t}(1+R_{i,t})}{1+R_{p,t}}$$</p>
         <p>On a rebalancing date the weights go back to the targets:</p>
-        <p class="tex">$$TO_t = \sum_i \left| w^{target}_i - w^{end}_{i,t}\right| \qquad tc_t = TO_t\times c \qquad R^{net}_{p,t} = (1+R_{p,t})(1-tc_t)-1$$</p>
+        <p class="tex">$$TO_t = \sum_i \left| w^{target}_i - w^{end}_{i,t}\right|$$</p>
+        <p class="tex">$$tc_t = TO_t\times c$$</p>
+        <p class="tex">$$R^{net}_{p,t} = (1+R_{p,t})(1-tc_t)-1$$</p>
         <p>The cost of the first purchase is ignored. The benchmark, 100% URTH held without trading, has no costs.</p>
       </div>
       <div class="method__col">
         <h3>Performance measures</h3>
         <p>From the course formula sheet, on monthly data.</p>
-        <p class="tex">$$\text{Return} = \overline{R}\times 12 \qquad \text{Volatility} = \sigma(R)\sqrt{12}$$</p>
-        <p class="tex">$$\text{Sharpe} = \frac{E(R-R_f)}{\sigma(R-R_f)}\sqrt{12} \qquad IR = \frac{E(R-R_b)}{\sigma(R-R_b)}\sqrt{12}$$</p>
-        <p class="tex">$$\beta = \frac{cov(R-R_f,\,R_b-R_f)}{var(R_b-R_f)} \qquad \alpha = \left[E(R-R_f)-\beta\,E(R_b-R_f)\right]\times 12$$</p>
-        <p class="tex">$$V_t = \prod_{s\le t}(1+R_s),\ V_0 = 1 \qquad DD_t = \frac{HWM_t - V_t}{HWM_t},\ HWM_t = \max_{s\le t}V_s$$</p>
+        <p class="tex">$$\text{Return} = \overline{R}\times 12$$</p>
+        <p class="tex">$$\text{Volatility} = \sigma(R)\sqrt{12}$$</p>
+        <p class="tex">$$\text{Sharpe} = \frac{E(R-R_f)}{\sigma(R-R_f)}\sqrt{12}$$</p>
+        <p class="tex">$$IR = \frac{E(R-R_b)}{\sigma(R-R_b)}\sqrt{12}$$</p>
+        <p class="tex">$$\beta = \frac{cov(R-R_f,\,R_b-R_f)}{var(R_b-R_f)}$$</p>
+        <p class="tex">$$\alpha = \left[E(R-R_f)-\beta\,E(R_b-R_f)\right]\times 12$$</p>
+        <p class="tex">$$V_t = \prod_{s\le t}(1+R_s),\ V_0 = 1$$</p>
+        <p class="tex">$$DD_t = \frac{HWM_t - V_t}{HWM_t}$$</p>
+        <p class="tex">$$HWM_t = \max_{s\le t}V_s$$</p>
         <p>Beta is not annualized; the maximum drawdown is the largest \(DD_t\). Turnover per year is the total turnover
           divided by the number of years; the cost of trading per year is the mean gross return minus the mean net return,
           times 12.</p>
