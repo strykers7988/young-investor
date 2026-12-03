@@ -121,4 +121,4 @@ indicator of future results. Transaction costs are simplified (taxes, bid-ask sp
 are not included), three of the four funds are priced in US dollars and carry currency risk for a euro investor,
 and third-party data may contain errors.
 
-
+fafafsdafasfa
