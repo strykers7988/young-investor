@@ -1,9 +1,10 @@
 """Young Investor — 2270 Financial Modeling, Nova SBE, group CI.
 
 A Streamlit app that serves the group's website: the briefing, the live monitor and the check against the
-notebook. When the app starts it downloads the data with the notebook's own code (data_source.py), so no data
-file is kept in the repository; every figure is then computed in the browser by site/strategy.js, a line-by-line
-translation of the notebook's backtest, cumulative, drawdown and performance functions.
+notebook. When the app starts it downloads the data with the notebook's own code (data_source.py); if Yahoo
+Finance refuses the download, it uses a stored copy of the same data (data/data_snapshot.json). Every figure is
+then computed in the browser by site/strategy.js, a line-by-line translation of the notebook's backtest,
+cumulative, drawdown and performance functions.
 
 Run locally:  pip install -r requirements.txt  then  streamlit run app.py
 """

@@ -64,8 +64,11 @@ The app opens at http://localhost:8501. The first load takes about 10 seconds wh
 | ECB deposit facility rate | ECB Data Portal, series `FM.D.U2.EUR.4F.KR.DFR.LEV` | Risk-free rate: rate at the end of the previous month / 100 / 12 |
 
 Sample: daily prices from January 2012 to 31 December 2025, giving 167 monthly returns (February 2012 to December 2025).
-**No data file is stored in this repository:** `data_source.py` downloads the data with the notebook's own code
-(Sections 1–3) each time the app starts.
+`data_source.py` downloads the data with the notebook's own code (Sections 1–3) each time the app starts.
+Yahoo Finance often limits requests from shared cloud servers ("Too Many Requests") and then returns empty or
+incomplete tables, so the download is retried and checked. If it still fails, the app uses
+`data/data_snapshot.json`: the same data, from the same sources, prices to 31 December 2025, so every figure
+is unchanged (the check page still shows 28 of 28 matches).
 
 Source: Yahoo Finance, ECB; own calculations.
 
@@ -102,6 +105,7 @@ Standard deviations are sample standard deviations (ddof = 1), as in pandas.
 ```
 app.py              Streamlit app: downloads the data, then serves the three pages of the site
 data_source.py      The notebook's data code (Sections 1-3): Yahoo Finance prices, EUR/USD, ECB rate
+data/data_snapshot.json   Stored copy of the same data, used only if the download fails
 requirements.txt    Pinned Python packages
 site/
   index.html        Briefing page          briefing.css, briefing.js
